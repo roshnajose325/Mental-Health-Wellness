@@ -1,0 +1,448 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Stillness Journal — Wix Mental Wellness Reference Preview</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600&family=Lora:ital,wght@0,400;0,500;1,400&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --linen: #F6F4EF;
+      --sage-bg: #E9EFEA;
+      --surface: #FFFFFF;
+      --ink: #22302B;
+      --moss: #5B6B64;
+      --accent: #4A7463;
+      --accent-dark: #38594B;
+      --clay: #C48F76;
+      --line: #DDE2DC;
+      --serif: 'Lora', Georgia, serif;
+      --sans: 'DM Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      background: var(--linen);
+      color: var(--ink);
+      font-family: var(--sans);
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+    }
+    .preview-bar {
+      background: var(--ink);
+      color: #DCE3DF;
+      text-align: center;
+      font-size: 0.78rem;
+      padding: 0.5rem 1rem;
+    }
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 30;
+      background: rgba(246, 244, 239, 0.9);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--line);
+    }
+    .nav {
+      max-width: 1120px;
+      margin: auto;
+      padding: 1rem 1.75rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .logo {
+      font-family: var(--serif);
+      font-size: 1.35rem;
+      font-weight: 500;
+      color: var(--ink);
+      text-decoration: none;
+    }
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 1.6rem;
+      font-size: 0.88rem;
+      color: var(--moss);
+    }
+    .nav-links a { color: inherit; text-decoration: none; }
+    .nav-links a:hover { color: var(--ink); }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 0.75rem 1.5rem;
+      border-radius: 999px;
+      font-size: 0.88rem;
+      font-weight: 600;
+      text-decoration: none;
+      border: 1px solid transparent;
+      cursor: pointer;
+      transition: background 0.18s, transform 0.18s;
+    }
+    .btn:hover { transform: translateY(-1px); }
+    .btn-primary { background: var(--accent); color: #fff; }
+    .btn-primary:hover { background: var(--accent-dark); }
+    .btn-outline { background: transparent; border-color: var(--ink); color: var(--ink); }
+    .btn-sm { padding: 0.48rem 1.1rem; font-size: 0.83rem; }
+
+    /* Hero */
+    .hero {
+      background: linear-gradient(155deg, #E9EFEA 0%, #F6F4EF 65%, #F2EAE3 100%);
+      border-bottom: 1px solid var(--line);
+      padding: 5.5rem 1.75rem;
+      text-align: center;
+    }
+    .hero-inner { max-width: 720px; margin: auto; }
+    .eyebrow {
+      font-size: 0.72rem;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      font-weight: 600;
+      color: var(--clay);
+      margin-bottom: 1rem;
+      display: inline-block;
+    }
+    h1 {
+      font-family: var(--serif);
+      font-size: clamp(2.3rem, 5vw, 3.6rem);
+      font-weight: 400;
+      line-height: 1.14;
+      margin: 0 0 1.25rem;
+    }
+    h1 em, h2 em { font-style: italic; color: var(--accent); }
+    h2 {
+      font-family: var(--serif);
+      font-size: clamp(1.85rem, 3.2vw, 2.45rem);
+      font-weight: 400;
+      line-height: 1.18;
+      margin: 0 0 0.65rem;
+    }
+    .hero p { color: var(--moss); font-size: 1.05rem; margin: 0 auto 2rem; max-width: 54ch; }
+    .hero-actions { display: flex; justify-content: center; flex-wrap: wrap; gap: 0.8rem; }
+
+    /* Mood Check-in */
+    .band-sage { background: var(--sage-bg); border-bottom: 1px solid var(--line); }
+    .wrap { max-width: 1120px; margin: auto; padding: 5rem 1.75rem; }
+    .center { text-align: center; }
+    .mood-grid {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 0.9rem;
+      margin-top: 2.2rem;
+    }
+    .mood-card {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      padding: 1.35rem 1rem;
+      cursor: pointer;
+      transition: all 0.2s;
+      font-family: inherit;
+    }
+    .mood-card:hover, .mood-card.active {
+      border-color: var(--accent);
+      background: #F4F8F5;
+      transform: translateY(-2px);
+    }
+    .mood-emoji { font-size: 1.6rem; display: block; margin-bottom: 0.45rem; }
+    .mood-card strong { display: block; font-size: 0.95rem; color: var(--ink); }
+    .mood-card span { font-size: 0.78rem; color: var(--moss); }
+    .mood-reply {
+      margin-top: 1.5rem;
+      font-family: var(--serif);
+      font-style: italic;
+      color: var(--accent-dark);
+      min-height: 1.6rem;
+    }
+
+    /* Prompts */
+    .prompt-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1.35rem;
+      margin-top: 2.5rem;
+    }
+    .prompt-card {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 18px;
+      padding: 1.8rem;
+      display: flex;
+      flex-direction: column;
+    }
+    .prompt-card h3 {
+      font-family: var(--serif);
+      font-size: 1.35rem;
+      font-weight: 400;
+      margin: 0.4rem 0 0.7rem;
+      line-height: 1.3;
+    }
+    .prompt-card p { color: var(--moss); font-size: 0.92rem; margin: 0 0 1.4rem; flex: 1; }
+    .prompt-link {
+      color: var(--accent);
+      font-weight: 600;
+      font-size: 0.86rem;
+      text-decoration: none;
+    }
+
+    /* Breathing Strip */
+    .band-dark { background: var(--ink); color: #F6F4EF; }
+    .band-dark h2 { color: #F6F4EF; }
+    .breath-circle {
+      width: 150px;
+      height: 150px;
+      border-radius: 50%;
+      margin: 2rem auto 1.25rem;
+      background: radial-gradient(circle, rgba(164, 198, 182, 0.38) 0%, rgba(74, 116, 99, 0.25) 100%);
+      border: 1px solid rgba(246, 244, 239, 0.3);
+      display: grid;
+      place-items: center;
+      font-family: var(--serif);
+      font-size: 1.15rem;
+      transition: transform 4s ease-in-out;
+    }
+    .breath-circle.expand { transform: scale(1.22); }
+    .breath-steps {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 2.5rem;
+      margin-top: 2rem;
+      color: #CBD5CF;
+      font-size: 0.9rem;
+    }
+    .breath-steps strong { display: block; color: #FFFFFF; font-family: var(--serif); font-size: 1.1rem; }
+
+    /* Daily Check-In Form */
+    .checkin-box {
+      max-width: 680px;
+      margin: 2.2rem auto 0;
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 20px;
+      padding: 2.2rem;
+    }
+    .field { display: flex; flex-direction: column; gap: 0.35rem; margin-bottom: 1.05rem; text-align: left; }
+    .field span { font-size: 0.84rem; font-weight: 600; color: var(--ink); }
+    .field input, .field select, .field textarea {
+      padding: 0.72rem 0.95rem;
+      border-radius: 12px;
+      border: 1px solid var(--line);
+      background: var(--linen);
+      font-family: var(--sans);
+      font-size: 0.92rem;
+      color: var(--ink);
+    }
+    .field input:focus, .field select:focus, .field textarea:focus {
+      outline: none;
+      border-color: var(--accent);
+      background: #fff;
+    }
+    .two-fields { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+    .saved-note { margin-top: 0.9rem; font-size: 0.88rem; color: var(--accent); text-align: center; min-height: 1.2rem; }
+
+    /* Resources & Quote */
+    .quote {
+      font-family: var(--serif);
+      font-style: italic;
+      font-size: clamp(1.45rem, 2.6vw, 2rem);
+      max-width: 28ch;
+      margin: 0 auto 0.6rem;
+      color: var(--ink);
+    }
+    footer {
+      background: #1D2824;
+      color: #DCE3DF;
+      padding: 3rem 1.75rem;
+      text-align: center;
+      font-size: 0.85rem;
+    }
+    footer p { max-width: 58ch; margin: 0.6rem auto 0; color: #A6B4AC; font-size: 0.8rem; }
+
+    @media (max-width: 820px) {
+      .mood-grid { grid-template-columns: repeat(2, 1fr); }
+      .prompt-grid, .two-fields { grid-template-columns: 1fr; }
+      .nav-links { display: none; }
+    }
+  </style>
+</head>
+<body>
+  <div class="preview-bar">
+    <strong>Wix Visual Reference Preview</strong> — Follow <code>WIX_BUILD_GUIDE.md</code> to recreate this calm journal on Wix with drag &amp; drop.
+  </div>
+
+  <header>
+    <div class="nav">
+      <a href="#" class="logo">Stillness Journal</a>
+      <nav class="nav-links">
+        <a href="#mood">Check-In</a>
+        <a href="#prompts">Prompts</a>
+        <a href="#breathe">Breathe</a>
+        <a href="#resources">Resources</a>
+        <a href="#entry" class="btn btn-primary btn-sm">Write Entry</a>
+      </nav>
+    </div>
+  </header>
+
+  <section class="hero">
+    <div class="hero-inner">
+      <span class="eyebrow">Mental Wellness &amp; Daily Reflection</span>
+      <h1>A quiet space to <em>pause, reflect,</em> and check in with yourself.</h1>
+      <p>Stillness Journal is a gentle corner for daily gratitude, emotional clarity, mindful breathing, and slow, honest journaling.</p>
+      <div class="hero-actions">
+        <a href="#entry" class="btn btn-primary">Start a Check-In</a>
+        <a href="#prompts" class="btn btn-outline">Read Today's Prompts</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="band-sage" id="mood">
+    <div class="wrap center">
+      <span class="eyebrow">Daily Check-In</span>
+      <h2>How are you <em>arriving</em> today?</h2>
+      <div class="mood-grid">
+        <button class="mood-card" data-msg="Wonderful. Notice what helped create this stillness and carry it softly through the day." type="button">
+          <span class="mood-emoji">🌿</span><strong>Calm</strong><span>Grounded &amp; steady</span>
+        </button>
+        <button class="mood-card" data-msg="Hold onto those small sparks of gratitude — write one down before it passes." type="button">
+          <span class="mood-emoji">☀️</span><strong>Grateful</strong><span>Noticing small joys</span>
+        </button>
+        <button class="mood-card" data-msg="Rest is productive too. Give yourself permission to move a little slower today." type="button">
+          <span class="mood-emoji">🌙</span><strong>Tired</strong><span>Needing slow rest</span>
+        </button>
+        <button class="mood-card" data-msg="Unclench your jaw, drop your shoulders, and try the 1-minute breathing pause below." type="button">
+          <span class="mood-emoji">🌊</span><strong>Anxious</strong><span>Mind feels busy</span>
+        </button>
+        <button class="mood-card" data-msg="Gentle momentum is enough. Choose one meaningful intention for today." type="button">
+          <span class="mood-emoji">🌱</span><strong>Hopeful</strong><span>Open to today</span>
+        </button>
+      </div>
+      <div class="mood-reply" id="moodReply">Select a feeling above for a gentle note.</div>
+    </div>
+  </section>
+
+  <section class="wrap" id="prompts">
+    <div class="center">
+      <span class="eyebrow">Guided Writing</span>
+      <h2>Gentle prompts for <em>today</em></h2>
+    </div>
+    <div class="prompt-grid">
+      <article class="prompt-card">
+        <span class="eyebrow">Morning Intention</span>
+        <h3>What are three small things that would make today feel kinder?</h3>
+        <p>Start without pressure. Think of simple anchors — a warm drink, fresh air, or finishing one thing calmly.</p>
+        <a href="#entry" class="prompt-link">Reflect on this →</a>
+      </article>
+      <article class="prompt-card">
+        <span class="eyebrow">Emotional Clarity</span>
+        <h3>What feeling has been visiting me most this week?</h3>
+        <p>Name it gently without judging it. What might this feeling be asking you to notice or protect?</p>
+        <a href="#entry" class="prompt-link">Reflect on this →</a>
+      </article>
+      <article class="prompt-card">
+        <span class="eyebrow">Evening Gratitude</span>
+        <h3>Describe one quiet moment today that brought ease or warmth.</h3>
+        <p>Ending the day with a grounded memory trains attention toward safety, rest, and enoughness.</p>
+        <a href="#entry" class="prompt-link">Reflect on this →</a>
+      </article>
+    </div>
+  </section>
+
+  <section class="band-dark" id="breathe">
+    <div class="wrap center">
+      <span class="eyebrow" style="color:#D8B4A0;">Mindful Pause</span>
+      <h2>Take one <em>slow breath</em>.</h2>
+      <div class="breath-circle" id="breathCircle">Ready</div>
+      <button class="btn btn-primary" id="breathBtn" type="button">Start 4–4–6 Breath</button>
+      <div class="breath-steps">
+        <div><strong>01 · Inhale</strong>4 seconds through your nose</div>
+        <div><strong>02 · Hold</strong>4 seconds gently</div>
+        <div><strong>03 · Exhale</strong>6 seconds slowly out</div>
+      </div>
+    </div>
+  </section>
+
+  <section class="wrap center" id="entry">
+    <span class="eyebrow">Wix Forms Blueprint</span>
+    <h2>Today's <em>Journal Entry</em></h2>
+    <form class="checkin-box" id="journalForm">
+      <div class="two-fields">
+        <label class="field"><span>Date</span><input type="date" id="jDate" required /></label>
+        <label class="field"><span>Current Mood</span>
+          <select id="jMood">
+            <option>Calm</option><option>Grateful</option><option>Hopeful</option>
+            <option>Tired</option><option>Stressed</option><option>Anxious</option>
+          </select>
+        </label>
+      </div>
+      <label class="field"><span>3 Things I'm Grateful For</span>
+        <textarea rows="2" placeholder="1. Morning light... 2. A kind message... 3. Warm tea..."></textarea>
+      </label>
+      <label class="field"><span>What's on My Mind Today?</span>
+        <textarea rows="4" placeholder="Write freely without editing or judging..."></textarea>
+      </label>
+      <label class="field"><span>One Kind Thing I'll Do for Myself</span>
+        <input type="text" placeholder="e.g., Step outside for a 10-minute walk" />
+      </label>
+      <button type="submit" class="btn btn-primary" style="width:100%;">Save Today's Entry</button>
+      <div class="saved-note" id="savedNote"></div>
+    </form>
+  </section>
+
+  <section class="band-sage" id="resources">
+    <div class="wrap center">
+      <p class="quote">"You do not have to solve everything today. Showing up gently is enough."</p>
+      <span style="color:var(--moss); font-size:0.88rem;">Support Helplines (India): Tele-MANAS <strong>14416</strong> · iCall <strong>9152987821</strong> · Vandrevala <strong>9999 666 555</strong></span>
+    </div>
+  </section>
+
+  <footer>
+    <div style="font-family:var(--serif); font-size:1.2rem;">Stillness Journal</div>
+    <p>This journal is for self-reflection and mindfulness only and is not a substitute for professional mental health care.</p>
+  </footer>
+
+  <script>
+    document.getElementById('jDate').valueAsDate = new Date();
+    document.querySelectorAll('.mood-card').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.mood-card').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        document.getElementById('moodReply').textContent = btn.dataset.msg;
+        document.getElementById('jMood').value = btn.querySelector('strong').textContent;
+      });
+    });
+
+    let running = false;
+    document.getElementById('breathBtn').addEventListener('click', () => {
+      if (running) return;
+      running = true;
+      const circle = document.getElementById('breathCircle');
+      const btn = document.getElementById('breathBtn');
+      btn.disabled = true;
+      circle.textContent = 'Inhale… 4s';
+      circle.classList.add('expand');
+      setTimeout(() => { circle.textContent = 'Hold… 4s'; }, 4000);
+      setTimeout(() => {
+        circle.textContent = 'Exhale… 6s';
+        circle.classList.remove('expand');
+      }, 8000);
+      setTimeout(() => {
+        circle.textContent = 'Complete 🌿';
+        btn.disabled = false;
+        running = false;
+      }, 14000);
+    });
+
+    document.getElementById('journalForm').addEventListener('submit', (e) => {
+      e.preventDefault();
+      document.getElementById('savedNote').textContent = 'Preview note: On Wix, this Wix Form saves every entry privately to your Wix Dashboard → Form Submissions.';
+      e.target.reset();
+      document.getElementById('jDate').valueAsDate = new Date();
+    });
+  </script>
+</body>
+</html>
